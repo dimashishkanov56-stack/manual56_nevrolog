@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинский ассистент</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Иконки Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Ремедиум</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="clearChat" title="Очистить чат">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="btn-icon" id="toggleTheme" title="Сменить тему">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="status-bar">
+                <span class="status-dot online"></span>
+                <span>Ассистент онлайн</span>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Сообщения -->
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message" id="welcomeMessage">
+                    <div class="welcome-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h2>Добро пожаловать!</h2>
+                    <p>Я — справочный помощник медицинского центра «Ремедиум».</p>
+                    <p>Задайте мне вопрос о наших услугах, ценах или специалистах.</p>
+                    
+                    <div class="quick-questions" id="quickQuestions">
+                        <!-- Быстрые вопросы будут загружены из API -->
+                    </div>
+                </div>
+                
+                <div id="messagesContainer">
+                    <!-- Сообщения будут добавляться сюда -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Панель ввода -->
+        <footer class="input-panel">
+            <div class="input-container">
+                <button class="btn-icon" id="attachButton" title="Прикрепить файл">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <textarea 
+                    id="messageInput" 
+                    placeholder="Напишите ваш вопрос..."
+                    rows="1"
+                    maxlength="500"
+                ></textarea>
+                <button class="btn-send" id="sendButton" title="Отправить">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-hint">
+                <span>Нажмите Enter для отправки</span>
+                <span class="char-counter"><span id="charCount">0</span>/500</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
