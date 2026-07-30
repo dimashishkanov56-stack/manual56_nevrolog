@@ -4,14 +4,14 @@ class MedicalAssistantApp {
         // ✅ ПРАВИЛЬНО определяем URL бэкенда
         // В браузере нельзя использовать 0.0.0.0 - это адрес для сервера
         const isLocal = window.location.hostname === 'localhost' || 
-                       window.location.hostname === '127.0.0.1' ||
-                       window.location.hostname === '';
-        
-        // Используем localhost вместо 0.0.0.0
-        this.apiUrl = isLocal 
-            ? 'https://faceted-rupture-licorice.ngrok-free.dev'   // ✅ Правильный адрес для браузера
-            : '/api';
-        
+                window.location.hostname === '127.0.0.1' ||
+                window.location.hostname === '';
+
+const isGitHubPages = window.location.hostname.includes('github.io');
+
+this.apiUrl = (isLocal || isGitHubPages)
+    ? 'https://faceted-rupture-licorice.ngrok-free.dev'  // ← Замените на ваш адрес
+    : '/api';
         console.log('🔗 API URL:', this.apiUrl);
         console.log('📍 Хост:', window.location.hostname);
         
